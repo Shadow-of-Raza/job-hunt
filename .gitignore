@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.env
+output/jobs_*.csv
+.idea/
+.vscode/
+scratch/
