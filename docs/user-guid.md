@@ -161,3 +161,83 @@ This discovery command runs 28 tests across the codebase, asserting:
 - Date parser utilities and pagination termination thresholds.
 - Deduplication and Excel-friendly BOM file writing.
 - Failure tolerance, error isolation, and graceful fallbacks.
+
+---
+
+## 🎬 Demo Commands — All Scenarios
+
+Below is a comprehensive list of commands covering every execution scenario of the Job Agent.
+
+### 1. Show All Available Options (Help Menu)
+```bash
+python main.py --help
+```
+
+### 2. Run the Full Unit Test Suite
+```bash
+python -m unittest discover tests -v
+```
+
+### 3. Global Search — No Location Filter (Default 3 Days)
+```bash
+python main.py --title "Java Developer"
+```
+
+### 4. Global Search — Custom Date Range (Past 7 Days)
+```bash
+python main.py --title "Python Developer" --days 7
+```
+
+### 5. Global Search — Narrow Date Range (Today Only)
+```bash
+python main.py --title "Frontend Developer" --days 1
+```
+
+### 6. Location-Targeted Search (e.g. Delhi)
+```bash
+python main.py --title "Java Developer" --days 3 --location Delhi
+```
+> RemoteOK remote listings are **included** automatically — they are not filtered out.
+
+### 7. Location-Targeted Search (e.g. Bangalore)
+```bash
+python main.py --title "Full Stack Developer" --days 3 --location Bangalore
+```
+
+### 8. Location-Targeted Search (e.g. Mumbai, Wider Window)
+```bash
+python main.py --title "Data Scientist" --days 7 --location Mumbai
+```
+
+### 9. Verbose Mode — With Debug Logs
+```bash
+python main.py --title "Backend Developer" --days 3 --location Delhi --verbose
+```
+> Shows which URLs are being fetched, how many job cards are parsed per page, and detailed stack traces on failures.
+
+### 10. Interactive Mode — No CLI Arguments (User is Prompted)
+```bash
+python main.py
+```
+> You will be prompted to enter:
+> 1. Job title
+> 2. Location (leave blank for global)
+> 3. Maximum age in days (default 3)
+
+### 11. Different Job Roles
+```bash
+python main.py --title "Data Scientist" --days 3
+python main.py --title "DevOps Engineer" --days 3
+python main.py --title "React Developer" --days 3 --location Pune
+python main.py --title "Machine Learning Engineer" --days 5
+```
+
+### 12. View Generated Output Files
+```bash
+dir output\
+```
+
+### 13. Open the Latest CSV in Terminal
+```bash
+type output\jobs_*.csv | more
+```
